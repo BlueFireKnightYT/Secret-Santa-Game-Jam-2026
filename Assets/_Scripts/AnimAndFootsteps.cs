@@ -53,7 +53,8 @@ public class AnimAndFootsteps : MonoBehaviour
         bool hasHit = Physics.Raycast(rayStart.position, Vector3.down, out hit, maxRayDistance);
 
         if(hasHit)
-        { 
+        {
+            source.pitch = 1f + Random.Range(-.1f, .1f);
             if (hit.transform.CompareTag("WoodFloor"))
             {
                 source.PlayOneShot(woodFootsteps[Random.Range(0, woodFootsteps.Count)]);
